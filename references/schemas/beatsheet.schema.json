@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Viral Shorts Studio Beat Sheet",
+  "type": "object",
+  "required": [
+    "slug",
+    "title",
+    "style",
+    "language",
+    "target_duration_s",
+    "target_platforms",
+    "narration_script",
+    "estimated_gemini_usd",
+    "ai_disclosure_required",
+    "beats"
+  ],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "style": {
+      "type": "string",
+      "enum": [
+        "style-documentary-collage",
+        "style-kinetic-typography",
+        "style-whiteboard-blueprint",
+        "style-data-rankings",
+        "style-animated-maps",
+        "style-3d-explainer",
+        "style-ai-studio-cgi"
+      ]
+    },
+    "language": { "type": "string", "default": "pt-BR" },
+    "target_duration_s": { "type": "number", "minimum": 10, "maximum": 180 },
+    "target_platforms": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["youtube_shorts", "instagram_reels", "tiktok", "tiktok_crp"] }
+    },
+    "narration_script": { "type": "string" },
+    "voice_name": { "type": "string", "default": "Kore" },
+    "music_prompt": { "type": "string" },
+    "estimated_gemini_usd": { "type": "number", "minimum": 0 },
+    "ai_disclosure_required": { "type": "boolean" },
+    "beats": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "t_start", "t_end", "surface", "entrance", "transition_out"],
+        "properties": {
+          "id": { "type": "string" },
+          "t_start": { "type": "number", "minimum": 0 },
+          "t_end": { "type": "number", "minimum": 0.2 },
+          "surface": { "type": "string" },
+          "hero_text": { "type": "string" },
+          "entrance": { "type": "string" },
+          "action_metaphor": { "type": "string" },
+          "generator": { "type": "string", "enum": ["code", "archive", "nano_banana_3", "threejs", "omni"] },
+          "asset_prompt": { "type": "string" },
+          "sfx": { "type": "array", "items": { "type": "string" } },
+          "transition_out": { "type": "string" }
+        }
+      }
+    }
+  }
+}

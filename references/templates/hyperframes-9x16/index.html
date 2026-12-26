@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Viral Shorts Studio — 9:16 Composition Starter</title>
+  <style>
+    @font-face { font-family: 'InterDisplay'; src: url('./fonts/InterDisplay-Bold.otf') format('opentype'); font-weight: 400 900; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #090b12; color: #f8fafc; font-family: 'InterDisplay', sans-serif; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    .safe-top { position: absolute; top: 170px; left: 72px; right: 72px; text-align: center; }
+    .safe-mid { position: absolute; top: 360px; left: 72px; right: 72px; bottom: 520px; display: flex; align-items: center; justify-content: center; }
+    .captions-bar { position: absolute; bottom: 430px; left: 72px; right: 72px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 8px 16px; font-size: 56px; font-weight: 900; line-height: 1.15; text-shadow: 0 6px 24px rgba(0,0,0,0.92); letter-spacing: -0.01em; }
+    .captions-bar .word { display: inline-block; color: #f8fafc; padding: 2px 6px; border-radius: 8px; }
+    .captions-bar .word.active { color: #070614; background: #5ef2b5; }
+    .num { font-variant-numeric: lining-nums tabular-nums; }
+  </style>
+  <script src="./vendor/gsap.min.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-fps="30" data-duration="10" data-motion-blur="on">
+    <div class="safe-top"><h1 id="hero">TÍTULO HERO</h1></div>
+    <div class="safe-mid" id="stage"></div>
+    <div class="captions-bar" id="captions"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hero", { y: 480, scale: 1.12 }, { y: 0, scale: 1.0, duration: 0.45, ease: "power4.out" }, 0);
+      tl.to("#root", { duration: 10 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    })();
+  </script>
+</body>
+</html>

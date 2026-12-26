@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Viral Shorts Studio Rights Manifest",
+  "type": "object",
+  "required": ["project_slug", "assets"],
+  "properties": {
+    "project_slug": { "type": "string" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "origin", "license", "commercial_ok"],
+        "properties": {
+          "file": { "type": "string" },
+          "origin": { "type": "string", "enum": ["gemini_api", "procedural", "archive_org", "wikimedia", "openverse", "cc0_audio", "cc0_3d_glb", "user_supplied"] },
+          "source_url": { "type": "string" },
+          "license": { "type": "string" },
+          "attribution": { "type": "string" },
+          "commercial_ok": { "type": "boolean" },
+          "synthid_c2pa": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

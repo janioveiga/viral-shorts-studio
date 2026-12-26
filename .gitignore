@@ -1,0 +1,44 @@
+# Secrets & environment
+.env
+.env.*
+*.env
+*.key
+*.pem
+credentials.json
+*secret*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / HyperFrames
+node_modules/
+.hyperframes/
+.cache/
+
+# Build & media outputs (keep repo lightweight)
+work/
+dist/
+audit/
+out/
+smoke_out/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.mkv
+*.avi
+*.onnx
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

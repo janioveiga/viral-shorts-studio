@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Viral Shorts Studio Cost Ledger",
+  "type": "object",
+  "required": ["currency", "soft_cap_usd", "total_usd", "entries"],
+  "properties": {
+    "currency": { "type": "string", "const": "USD" },
+    "soft_cap_usd": { "type": "number", "minimum": 0 },
+    "total_usd": { "type": "number", "minimum": 0 },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ts", "stage", "model", "estimated_usd"],
+        "properties": {
+          "ts": { "type": "string" },
+          "stage": { "type": "string" },
+          "model": { "type": "string" },
+          "estimated_usd": { "type": "number", "minimum": 0 },
+          "units": { "type": "object" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

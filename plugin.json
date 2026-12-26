@@ -1,0 +1,23 @@
+{
+  "name": "viral-shorts-studio",
+  "version": "1.0.0",
+  "description": "Multi-style Antigravity studio plugin for viral vertical 9:16 shorts: reverse-engineering, scripting, Gemini API media (Nano Banana 3, TTS 3.8, Lyria, Transcribe, Omni, Decision-2), HyperFrames + Three.js + FFmpeg rendering, and 3-Gate visual QA.",
+  "author": {
+    "name": "Janio Veiga",
+    "url": "https://github.com/janioveiga"
+  },
+  "homepage": "https://github.com/janioveiga/viral-shorts-studio",
+  "repository": "https://github.com/janioveiga/viral-shorts-studio",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "shorts",
+    "reels",
+    "tiktok",
+    "gemini",
+    "hyperframes",
+    "threejs",
+    "ffmpeg",
+    "motion-graphics"
+  ]
+}
